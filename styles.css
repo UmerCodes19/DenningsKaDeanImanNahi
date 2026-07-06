@@ -200,10 +200,12 @@ a:hover { color: var(--accent-hover); }
 
 /* ─── Bottom Tab Bar (Docked) ──────────────────────── */
 .bottom-tab-bar {
-    position: absolute;
+    position: fixed;
     bottom: 0;
-    left: 0;
-    right: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--max-width);
     height: var(--tab-bar-height);
     background: var(--bg-app);
     border-top: 1px solid var(--border);
