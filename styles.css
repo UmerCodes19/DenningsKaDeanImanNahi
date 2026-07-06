@@ -202,46 +202,56 @@ a:hover { color: var(--accent-hover); }
 .bottom-tab-bar {
     position: fixed;
     bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: var(--max-width);
-    height: var(--tab-bar-height);
-    background: var(--bg-app);
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    z-index: 100;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    left: 0;
+    width: 100% !important;
+    height: var(--tab-bar-height) !important;
+    background: #111116 !important; /* Solid high-contrast background */
+    border-top: 1.5px solid rgba(255, 255, 255, 0.12) !important; /* Distinct white-border divider */
+    display: flex !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    z-index: 99999 !important; /* Highest priority stacking index */
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.light-mode .bottom-tab-bar {
+    background: #ffffff !important;
+    border-top: 1.5px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05) !important;
 }
 
 .tab-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    font-family: var(--font);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    cursor: pointer;
-    padding: 0.5rem 1rem;
-    transition: all 0.25s ease;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.25rem !important;
+    background: transparent !important;
+    border: none !important;
+    color: #8e8ea8 !important; /* High contrast inactive label text */
+    font-family: var(--font) !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.2s ease !important;
 }
 
-.tab-item.active {
-    color: var(--accent);
+body.light-mode .tab-item {
+    color: #6b6b83 !important;
 }
 
-.tab-item.active svg {
-    stroke: var(--accent);
+.tab-item.active, body.light-mode .tab-item.active {
+    color: var(--accent) !important; /* Gold active color */
+}
+
+.tab-item svg {
+    stroke: currentColor !important; /* Inherit high contrast text colors */
+    stroke-width: 2.2 !important;
+    display: block !important;
 }
 
 /* ─── Chat View ────────────────────────────────────── */
